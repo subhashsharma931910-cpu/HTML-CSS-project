@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>9A</button>
+  <button class="js-second-btn"
+  onclick="btn2()"
+  >9B</button>
+  <script>
+    const btn = document.querySelector('button')
+    console.log(btn)
+    function btn2(){
+      const btn2 = document.querySelector('.js-second-btn')
+      if(btn2.innerText==='9B'){
+        btn2.innerHTML = '9B done!'
+      } else{
+        btn2.innerHTML = '9B'
+      }
+    }
+  </script>
+</body>
+</html>
