@@ -4,21 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TODO</title>
-  <link rel="stylesheet" href="/style//todo.css">
+  <link rel="stylesheet" href="/style/todo.css">
 </head>
 <body>
   <p>Todo List</p>
+  <div class="todo-input-grid">
     <input
     type="text"
-    class="js-name-input"
+    class="js-name-input name-input"
     placeholder="Enter a new todo">
+    <input type="date" class="js-date-input due-date-input">
     <button
     id="add-todo-btn"
+    class="add-todo-button"
     onclick="
     addTodo()
     "
     >Add</button>
-  <div class="js-todo-list"></div>
+  </div>
+  <div class="js-todo-list todo-grid"></div>
   <script src="javascript/todo.js"></script>
 </body>
 </html>
