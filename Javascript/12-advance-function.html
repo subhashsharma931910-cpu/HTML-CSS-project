@@ -41,7 +41,7 @@
     console.log('Hello4');
   })
     */
-
+/*
     setTimeout(function(){
       console.log('Hello5');
     }, 3000);
@@ -51,6 +51,24 @@
       console.log('Hello6');
     }, 3000)
     console.log('next line  2')
+    */
+
+    [
+      'make dinner',
+      'wash dishes',
+      'watch youtube'
+    ].forEach(function(valur, index){
+
+      if(valur ==='wash dishes'){
+        return;
+      }
+      console.log(valur);
+      console.log(index);
+    });
+
+
+
+
 
    </script>
 </body>
