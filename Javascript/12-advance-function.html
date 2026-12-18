@@ -1,13 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <script>
-    /*
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="" class="js-btn">click</button>
+    <script>
+      /*
+    const btnElement = document.querySelector('.js-btn')
+
+    const eventListener = ()=>{
+      console.log('Hello')
+    }
+    btnElement.addEventListener('click', eventListener)
+
+    btnElement.removeEventListener('click',eventListener)
+
+    btnElement.addEventListener('click',()=>{
+      console.log('Hello2')
+    })
+      */
+
+      /*
   function greeting(){
     console.log('Hello ');
   }
@@ -41,7 +57,7 @@
     console.log('Hello4');
   })
     */
-/*
+      /*
     setTimeout(function(){
       console.log('Hello5');
     }, 3000);
@@ -53,11 +69,12 @@
     console.log('next line  2')
     */
 
+      /*
     [
       'make dinner',
       'wash dishes',
       'watch youtube'
-    ].forEach(function(valur, index){
+    ].forEach((valur, index) => {
 
       if(valur ==='wash dishes'){
         return;
@@ -66,10 +83,48 @@
       console.log(index);
     });
 
+    const regularFunction = function(param,param2){
+      console.log('Hello6');
+      return 5
+    }
+
+    const arrowFunction = (param,param2)=>{
+      console.log('Hello7');
+      return 5;
+    }
+    arrowFunction()
 
 
+    const oneParam = param =>{
+      console.log(param + 1);
+    }
+    oneParam(2)
 
+    const oneLine = () => 5 + 3;
+    oneLine();
 
-   </script>
-</body>
+    const obj2 = {
+      method:()=>{
+
+      },
+      method(){
+
+      }
+    }
+      */
+
+      console.log(
+        [1, -3, 5].filter((value, index) => {
+          return value >= 0;
+        }),
+      );
+      console.log(
+        [1, -3, 5].map((value, index) => {
+          return value + 4;
+        }),
+      );
+          
+      console.log([1, -3, 5].map(value => value + 4))
+    </script>
+  </body>
 </html>
