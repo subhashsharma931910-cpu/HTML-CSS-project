@@ -103,7 +103,6 @@ link.addEventListener('click',()=>{
   removeFromCart(productId);
 
   const conatiner = document.querySelector(`.js-cart-item-container-${productId}`);
-  console.log(conatiner);
   conatiner.remove();
   })
 })

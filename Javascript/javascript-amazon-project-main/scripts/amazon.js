@@ -78,7 +78,5 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
 
     addToCart(productId)
     updateCartQuantity();
-
-    console.log(cart);
   });
 });
