@@ -1,36 +1,37 @@
-import { cart, removeFromCart,updatDeliveryOption } from "../data/cart.js";
+import { cart, removeFromCart, updatDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import formateCurrency from "./utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions } from "../data/deliveryOption.js";
 
-let cartSummaryHtml = "";
+function renderOrderSummary() {
+  let cartSummaryHtml = "";
 
-cart.forEach((cartItem) => {
-  const productId = cartItem.productId;
-  let matchingProduct;
+  cart.forEach((cartItem) => {
+    const productId = cartItem.productId;
+    let matchingProduct;
 
-  products.forEach((product) => {
-    if (product.id === productId) {
-      matchingProduct = product;
-    }
-  });
+    products.forEach((product) => {
+      if (product.id === productId) {
+        matchingProduct = product;
+      }
+    });
 
-  const deliveryOptionId = cartItem.deliveryOptionId;
+    const deliveryOptionId = cartItem.deliveryOptionId;
 
-  let deliveryOption;
+    let deliveryOption;
 
-  deliveryOptions.forEach((option) => {
-    if (option.id === deliveryOptionId) {
-      deliveryOption = option;
-    }
-  });
+    deliveryOptions.forEach((option) => {
+      if (option.id === deliveryOptionId) {
+        deliveryOption = option;
+      }
+    });
 
     const today = dayjs();
     const deliveryDate = today.add(deliveryOption.deliveryDay, "day");
     const dateString = deliveryDate.format("dddd, MMMM D");
 
-  cartSummaryHtml += `
+    cartSummaryHtml += `
             <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: ${dateString}
@@ -69,24 +70,24 @@ cart.forEach((cartItem) => {
             </div>
           </div>
   `;
-});
+  });
 
-function deliveryOptionHTML(matchingProduct, cartItem) {
-  let html = "";
+  function deliveryOptionHTML(matchingProduct, cartItem) {
+    let html = "";
 
-  deliveryOptions.forEach((deliveryOption) => {
-    const today = dayjs();
-    const deliveryDate = today.add(deliveryOption.deliveryDay, "day");
-    const dateString = deliveryDate.format("dddd, MMMM D");
+    deliveryOptions.forEach((deliveryOption) => {
+      const today = dayjs();
+      const deliveryDate = today.add(deliveryOption.deliveryDay, "day");
+      const dateString = deliveryDate.format("dddd, MMMM D");
 
-    const priceString =
-      deliveryOption.priceCents === 0
-        ? "FREE"
-        : `$${formateCurrency(deliveryOption.priceCents)} -`;
+      const priceString =
+        deliveryOption.priceCents === 0
+          ? "FREE"
+          : `$${formateCurrency(deliveryOption.priceCents)} -`;
 
-    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
+      const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
-    html += `
+      html += `
     <div class="delivery-option js-delivey-Option"
     data-product-id="${matchingProduct.id}"
     data-delivery-option-id="${deliveryOption.id}">
@@ -104,30 +105,32 @@ function deliveryOptionHTML(matchingProduct, cartItem) {
          </div>
     </div>
     `;
+    });
+    return html;
+  }
+
+  document.querySelector(".js-order-summary").innerHTML = cartSummaryHtml;
+
+  document.querySelectorAll(".js-delete-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      const productId = link.dataset.productId;
+      removeFromCart(productId);
+
+      const conatiner = document.querySelector(
+        `.js-cart-item-container-${productId}`,
+      );
+      conatiner.remove();
+    });
   });
-  return html;
+
+  document.querySelectorAll(".js-delivey-Option").forEach((elements) => {
+    elements.addEventListener("click", () => {
+      const { productId, deliveryOptionId } = elements.dataset;
+      updatDeliveryOption(productId, deliveryOptionId);
+      renderOrderSummary();
+    });
+  });
 }
 
-document.querySelector(".js-order-summary").innerHTML = cartSummaryHtml;
 
-document.querySelectorAll(".js-delete-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    const productId = link.dataset.productId;
-    removeFromCart(productId);
-
-    const conatiner = document.querySelector(
-      `.js-cart-item-container-${productId}`,
-    );
-    conatiner.remove();
-  });
-});
-
-
-document.querySelectorAll('.js-delivey-Option')
-.forEach((elements)=>{
-  elements.addEventListener('click',()=>{
-    const {productId, deliveryOptionId} = elements.dataset;
-    updatDeliveryOption(productId, deliveryOptionId)
-  })
-
-})
+renderOrderSummary();
