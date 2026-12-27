@@ -1,4 +1,4 @@
-import { cart, removeFromCart } from "../data/cart.js";
+import { cart, removeFromCart,updatDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import formateCurrency from "./utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
@@ -84,10 +84,12 @@ function deliveryOptionHTML(matchingProduct, cartItem) {
         ? "FREE"
         : `$${formateCurrency(deliveryOption.priceCents)} -`;
 
-    const isChecked = deliveryOption.id === cartItem.deliveryoptionId;
+    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
     html += `
-    <div class="delivery-option">
+    <div class="delivery-option js-delivey-Option"
+    data-product-id="${matchingProduct.id}"
+    data-delivery-option-id="${deliveryOption.id}">
       <input type="radio"
       ${isChecked ? "checked" : ""}
         class="delivery-option-input"
@@ -119,3 +121,13 @@ document.querySelectorAll(".js-delete-link").forEach((link) => {
     conatiner.remove();
   });
 });
+
+
+document.querySelectorAll('.js-delivey-Option')
+.forEach((elements)=>{
+  elements.addEventListener('click',()=>{
+    const {productId, deliveryOptionId} = elements.dataset;
+    updatDeliveryOption(productId, deliveryOptionId)
+  })
+
+})
