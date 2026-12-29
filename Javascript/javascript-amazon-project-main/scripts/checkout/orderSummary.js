@@ -3,6 +3,7 @@ import { products, getProduct } from "../../data/products.js";
 import formateCurrency from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions,getDeliveryOption } from "../../data/deliveryOption.js";
+import {renderPaymentSummary} from "./paymentSummary.js"
 
  export function renderOrderSummary() {
   let cartSummaryHtml = "";
@@ -108,6 +109,8 @@ import { deliveryOptions,getDeliveryOption } from "../../data/deliveryOption.js"
         `.js-cart-item-container-${productId}`,
       );
       conatiner.remove();
+
+      renderPaymentSummary()
     });
   });
 
@@ -116,6 +119,7 @@ import { deliveryOptions,getDeliveryOption } from "../../data/deliveryOption.js"
       const { productId, deliveryOptionId } = elements.dataset;
       updatDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary()
     });
   });
 }
